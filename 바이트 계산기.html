@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글자 수 · 바이트 계산기</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 25px;
+      font-size: 28px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      padding: 20px;
+      resize: vertical;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: white;
+      font-size: 17px;
+      line-height: 1.6;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #888;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .stat {
+      padding: 18px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .label {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .clear {
+      width: 100%;
+      margin-top: 15px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #222;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .clear:hover {
+      background: #444;
+    }
+
+    @media (max-width: 600px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="container">
+    <h1>글자 수 · 바이트 계산기</h1>
+
+```
+<textarea
+  id="text"
+  placeholder="여기에 글자를 입력하세요..."
+  autofocus
+></textarea>
+
+<div class="stats">
+  <div class="stat">
+    <div class="label">글자 수 (공백 포함)</div>
+    <div class="value" id="count">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">글자 수 (공백 제외)</div>
+    <div class="value" id="countNoSpace">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">UTF-8 바이트</div>
+    <div class="value" id="bytes">0 B</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">줄 수</div>
+    <div class="value" id="lines">0</div>
+  </div>
+</div>
+
+<button class="clear" onclick="clearText()">전체 지우기</button>
+```
+
+  </div>
+
+  <script>
+    const text = document.getElementById("text");
+    const count = document.getElementById("count");
+    const countNoSpace = document.getElementById("countNoSpace");
+    const bytes = document.getElementById("bytes");
+    const lines = document.getElementById("lines");
+
+    function update() {
+      const value = text.value;
+
+      // 글자 수
+      count.textContent = [...value].length;
+
+      // 공백 제외 글자 수
+      countNoSpace.textContent = [...value.replace(/\s/g, "")].length;
+
+      // UTF-8 바이트 수
+      const byteCount = new TextEncoder().encode(value).length;
+      bytes.textContent = formatBytes(byteCount);
+
+      // 줄 수
+      lines.textContent = value.length === 0
+        ? 0
+        : value.split(/\r\n|\r|\n/).length;
+    }
+
+    function formatBytes(byteCount) {
+      if (byteCount < 1024) {
+        return byteCount + " B";
+      }
+
+      return (byteCount / 1024).toFixed(2) + " KB";
+    }
+
+    function clearText() {
+      text.value = "";
+      update();
+      text.focus();
+    }
+
+    text.addEventListener("input", update);
+
+    update();
+  </script>
+
+</body>
+</html>
