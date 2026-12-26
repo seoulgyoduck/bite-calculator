@@ -87,6 +87,25 @@
       background: #444;
     }
 
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #222;
+      color: white;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      background: #444;
+    }
+
+    .back[hidden] {
+      display: none;
+    }
+
     @media (max-width: 600px) {
       .stats {
         grid-template-columns: 1fr;
@@ -98,6 +117,8 @@
 
 <body>
   <div class="container">
+    <a class="back" id="anshBack" href="https://ansh.deokjil.xyz/" hidden>← 뒤로가기</a>
+    <script>/* ansh.deokjil.xyz(사이트 모음)에서 들어온 사람에게만 뒤로가기를 보여요 */(function(){var k="from-ansh",on=/^https:\/\/ansh\.deokjil\.xyz(\/|$)/.test(document.referrer);try{if(on)sessionStorage.setItem(k,"1");else on=sessionStorage.getItem(k)==="1"}catch(e){}if(on)document.getElementById("anshBack").hidden=false})();</script>
     <h1>글자 수 · 바이트 계산기</h1>
 
 ```
